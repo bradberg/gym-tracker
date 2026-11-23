@@ -42,6 +42,7 @@
     .meta{color:#94a3b8;margin:10px 0 8px;font-size:.92rem}
     .howto{line-height:1.35;color:#d1d5db;font-size:.95rem;margin:8px 0 12px}
     .grid2,.grid3{display:grid;gap:10px}
+    .content > .grid2:first-child,.content > .grid3:first-child{margin-top:12px}
     .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
     .field{display:flex;flex-direction:column;gap:4px}
@@ -54,7 +55,7 @@
 <body>
 <div class="wrap">
   <h1>Gym Tracker</h1>
-  <div class="top-note">Cardio first, then lift. Recovery and heart health. Three sets of 13? Add weight next time.</div>
+  <div class="top-note">Cardio first, then lift. Recovery and heart health.</div>
 
   <div class="top-bar">
     <button id="clearAllBtn">Clear All Checkboxes</button>
@@ -71,12 +72,10 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Cardio Warm-up</div></div><div class="sets"><label>done <input type="checkbox" data-save="dayA-cardio-done"></label></div></summary>
       <div class="content">
-        <div class="meta">15 min • elliptical or seated stepper • easy to moderate</div>
-        <div class="howto">Push the first mile, then settle in. Hold 15 minutes for now; add minutes before intensity as the foot allows.</div>
         <div class="grid3">
           <div class="field"><label>Machine</label><input data-save="dayA-cardio-machine" placeholder="Elliptical, seated stepper..." /></div>
           <div class="field"><label>Minutes</label><input data-save="dayA-cardio-minutes" placeholder="15" /></div>
-          <div class="field"><label>Level / first mile</label><input data-save="dayA-cardio-resistance" placeholder="fat burn 3, 8:43" /></div>
+          <div class="field"><label>Level / first mile</label><input data-save="dayA-cardio-resistance" placeholder="level 4, 9:07" /></div>
         </div>
         <div class="field" style="margin-top:10px"><label>Notes</label><textarea data-save="dayA-cardio-notes" placeholder="total distance, how it felt..."></textarea></div>
       </div>
@@ -84,8 +83,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Leg Press</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayA-legpress-s1"></label><label>2 <input type="checkbox" data-save="dayA-legpress-s2"></label><label>3 <input type="checkbox" data-save="dayA-legpress-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Track plates added to the sled. Feet shoulder width, lower under control, press smooth.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayA-legpress-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayA-legpress-reps" placeholder="13/13/13" /></div>
@@ -96,8 +93,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Machine Chest Press</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayA-chestpress-s1"></label><label>2 <input type="checkbox" data-save="dayA-chestpress-s2"></label><label>3 <input type="checkbox" data-save="dayA-chestpress-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Shoulder blades back and down. Press to full lockout without shrugging.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayA-chestpress-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayA-chestpress-reps" placeholder="13/13/13" /></div>
@@ -108,8 +103,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Lat Pulldown</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayA-pulldown-s1"></label><label>2 <input type="checkbox" data-save="dayA-pulldown-s2"></label><label>3 <input type="checkbox" data-save="dayA-pulldown-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Pull to upper chest, elbows down toward back pockets. No leaning back.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayA-pulldown-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayA-pulldown-reps" placeholder="13/13/13" /></div>
@@ -118,10 +111,8 @@
       </div>
     </details>
     <details class="exercise">
-      <summary><div class="left"><span class="badge free">F</span><div class="name">Dumbbell Lateral Raise</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayA-latraise-s1"></label><label>2 <input type="checkbox" data-save="dayA-latraise-s2"></label><label>3 <input type="checkbox" data-save="dayA-latraise-s3"></label></div></summary>
+      <summary><div class="left"><span class="badge machine">M</span><div class="name">Lateral Raise (machine or dumbbell)</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayA-latraise-s1"></label><label>2 <input type="checkbox" data-save="dayA-latraise-s2"></label><label>3 <input type="checkbox" data-save="dayA-latraise-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Light weight, slight elbow bend, raise to shoulder height. Lateral raise machine is fine if the gym has one.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayA-latraise-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayA-latraise-reps" placeholder="13/13/13" /></div>
@@ -132,8 +123,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Cable Triceps Pushdown</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayA-pushdown-s1"></label><label>2 <input type="checkbox" data-save="dayA-pushdown-s2"></label><label>3 <input type="checkbox" data-save="dayA-pushdown-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Elbows pinned to your sides. Full extension, slow return.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayA-pushdown-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayA-pushdown-reps" placeholder="13/13/13" /></div>
@@ -147,12 +136,10 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Cardio Warm-up</div></div><div class="sets"><label>done <input type="checkbox" data-save="dayB-cardio-done"></label></div></summary>
       <div class="content">
-        <div class="meta">15 min • elliptical or seated stepper • easy to moderate</div>
-        <div class="howto">Push the first mile, then settle in. Hold 15 minutes for now; add minutes before intensity as the foot allows.</div>
         <div class="grid3">
           <div class="field"><label>Machine</label><input data-save="dayB-cardio-machine" placeholder="Elliptical, seated stepper..." /></div>
           <div class="field"><label>Minutes</label><input data-save="dayB-cardio-minutes" placeholder="15" /></div>
-          <div class="field"><label>Level / first mile</label><input data-save="dayB-cardio-resistance" placeholder="fat burn 3, 8:43" /></div>
+          <div class="field"><label>Level / first mile</label><input data-save="dayB-cardio-resistance" placeholder="level 4, 9:07" /></div>
         </div>
         <div class="field" style="margin-top:10px"><label>Notes</label><textarea data-save="dayB-cardio-notes" placeholder="total distance, how it felt..."></textarea></div>
       </div>
@@ -160,8 +147,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Lying Leg Curl</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayB-legcurl-s1"></label><label>2 <input type="checkbox" data-save="dayB-legcurl-s2"></label><label>3 <input type="checkbox" data-save="dayB-legcurl-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Hips pressed into the pad. Curl with control, slow release.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayB-legcurl-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayB-legcurl-reps" placeholder="13/13/13" /></div>
@@ -172,8 +157,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Seated Cable Row</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayB-row-s1"></label><label>2 <input type="checkbox" data-save="dayB-row-s2"></label><label>3 <input type="checkbox" data-save="dayB-row-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Sit tall, pull to lower ribs, squeeze shoulder blades. No body swing.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayB-row-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayB-row-reps" placeholder="13/13/13" /></div>
@@ -184,8 +167,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Shoulder Press (machine or seated dumbbell)</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayB-shoulderpress-s1"></label><label>2 <input type="checkbox" data-save="dayB-shoulderpress-s2"></label><label>3 <input type="checkbox" data-save="dayB-shoulderpress-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Brace your core, press straight up. Machine version is fine.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayB-shoulderpress-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayB-shoulderpress-reps" placeholder="13/13/13" /></div>
@@ -196,8 +177,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Leg Extension</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayB-legext-s1"></label><label>2 <input type="checkbox" data-save="dayB-legext-s2"></label><label>3 <input type="checkbox" data-save="dayB-legext-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Smooth reps only. Stop short of lockout if the knee complains.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayB-legext-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayB-legext-reps" placeholder="13/13/13" /></div>
@@ -208,8 +187,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Curl (machine or cable)</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayB-curl-s1"></label><label>2 <input type="checkbox" data-save="dayB-curl-s2"></label><label>3 <input type="checkbox" data-save="dayB-curl-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Curl machine when it is free, cable curl otherwise. Elbows still, lower slowly.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayB-curl-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayB-curl-reps" placeholder="13/13/13" /></div>
@@ -223,12 +200,10 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Cardio Warm-up</div></div><div class="sets"><label>done <input type="checkbox" data-save="dayC-cardio-done"></label></div></summary>
       <div class="content">
-        <div class="meta">15 min • elliptical or seated stepper • easy to moderate</div>
-        <div class="howto">Push the first mile, then settle in. Hold 15 minutes for now; add minutes before intensity as the foot allows.</div>
         <div class="grid3">
           <div class="field"><label>Machine</label><input data-save="dayC-cardio-machine" placeholder="Elliptical, seated stepper..." /></div>
           <div class="field"><label>Minutes</label><input data-save="dayC-cardio-minutes" placeholder="15" /></div>
-          <div class="field"><label>Level / first mile</label><input data-save="dayC-cardio-resistance" placeholder="fat burn 3, 8:43" /></div>
+          <div class="field"><label>Level / first mile</label><input data-save="dayC-cardio-resistance" placeholder="level 4, 9:07" /></div>
         </div>
         <div class="field" style="margin-top:10px"><label>Notes</label><textarea data-save="dayC-cardio-notes" placeholder="total distance, how it felt..."></textarea></div>
       </div>
@@ -236,8 +211,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Leg Press</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-legpress-s1"></label><label>2 <input type="checkbox" data-save="dayC-legpress-s2"></label><label>3 <input type="checkbox" data-save="dayC-legpress-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Same as Day A. Goblet squat is the alternate once the leg feels solid.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayC-legpress-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayC-legpress-reps" placeholder="13/13/13" /></div>
@@ -246,22 +219,18 @@
       </div>
     </details>
     <details class="exercise">
-      <summary><div class="left"><span class="badge machine">M</span><div class="name">Incline Machine Press</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-inclinepress-s1"></label><label>2 <input type="checkbox" data-save="dayC-inclinepress-s2"></label><label>3 <input type="checkbox" data-save="dayC-inclinepress-s3"></label></div></summary>
+      <summary><div class="left"><span class="badge machine">M</span><div class="name">Machine Chest Press</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-chestpress-s1"></label><label>2 <input type="checkbox" data-save="dayC-chestpress-s2"></label><label>3 <input type="checkbox" data-save="dayC-chestpress-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Incline press machine if there is one, otherwise machine chest press again.</div>
         <div class="grid2">
-          <div class="field"><label>Weight</label><input data-save="dayC-inclinepress-weight" placeholder="lbs or bodyweight" /></div>
-          <div class="field"><label>Reps by set</label><input data-save="dayC-inclinepress-reps" placeholder="13/13/13" /></div>
-          <div class="field" style="grid-column:1/-1"><label>Notes</label><textarea data-save="dayC-inclinepress-notes" placeholder="form, substitutions, how it felt..."></textarea></div>
+          <div class="field"><label>Weight</label><input data-save="dayC-chestpress-weight" placeholder="lbs or bodyweight" /></div>
+          <div class="field"><label>Reps by set</label><input data-save="dayC-chestpress-reps" placeholder="13/13/13" /></div>
+          <div class="field" style="grid-column:1/-1"><label>Notes</label><textarea data-save="dayC-chestpress-notes" placeholder="form, substitutions, how it felt..."></textarea></div>
         </div>
       </div>
     </details>
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Chest-Supported Row</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-csrow-s1"></label><label>2 <input type="checkbox" data-save="dayC-csrow-s2"></label><label>3 <input type="checkbox" data-save="dayC-csrow-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Chest on the pad, elbows out about 45 degrees. Squeeze the upper back.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayC-csrow-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayC-csrow-reps" placeholder="13/13/13" /></div>
@@ -270,10 +239,8 @@
       </div>
     </details>
     <details class="exercise">
-      <summary><div class="left"><span class="badge free">F</span><div class="name">Dumbbell Lateral Raise</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-latraise-s1"></label><label>2 <input type="checkbox" data-save="dayC-latraise-s2"></label><label>3 <input type="checkbox" data-save="dayC-latraise-s3"></label></div></summary>
+      <summary><div class="left"><span class="badge machine">M</span><div class="name">Lateral Raise (machine or dumbbell)</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-latraise-s1"></label><label>2 <input type="checkbox" data-save="dayC-latraise-s2"></label><label>3 <input type="checkbox" data-save="dayC-latraise-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Same as Day A. Light and controlled.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayC-latraise-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayC-latraise-reps" placeholder="13/13/13" /></div>
@@ -284,8 +251,7 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Rear Delt Machine</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-reardelt-s1"></label><label>2 <input type="checkbox" data-save="dayC-reardelt-s2"></label><label>3 <input type="checkbox" data-save="dayC-reardelt-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Reverse pec deck. Cable face pull is the alternate.</div>
+        <div class="howto">Sit facing the pad and sweep your arms back. Often the pec fly machine with the handles moved. Not the triceps press.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayC-reardelt-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayC-reardelt-reps" placeholder="13/13/13" /></div>
@@ -296,8 +262,6 @@
     <details class="exercise">
       <summary><div class="left"><span class="badge machine">M</span><div class="name">Ab Crunch Machine</div></div><div class="sets"><label>1 <input type="checkbox" data-save="dayC-abcrunch-s1"></label><label>2 <input type="checkbox" data-save="dayC-abcrunch-s2"></label><label>3 <input type="checkbox" data-save="dayC-abcrunch-s3"></label></div></summary>
       <div class="content">
-        <div class="meta">3 x 10 to 15, aim 13</div>
-        <div class="howto">Curl the ribs toward the hips, slow return. Do not yank with the arms.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="dayC-abcrunch-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="dayC-abcrunch-reps" placeholder="13/13/13" /></div>
@@ -312,7 +276,6 @@
       <summary><div class="left"><span class="badge home">H</span><div class="name">Balance Board</div></div><div class="sets"><label>1 <input type="checkbox" data-save="home-balance-s1"></label><label>2 <input type="checkbox" data-save="home-balance-s2"></label><label>3 <input type="checkbox" data-save="home-balance-s3"></label></div></summary>
       <div class="content">
         <div class="meta">3 rounds</div>
-        <div class="howto">Get set holding support, let go, keep it flat. Ankle and knee stabilizers.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="home-balance-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="home-balance-reps" placeholder="13/13/13" /></div>
@@ -324,7 +287,6 @@
       <summary><div class="left"><span class="badge home">H</span><div class="name">Dead Bug or Side Plank</div></div><div class="sets"><label>1 <input type="checkbox" data-save="home-core-s1"></label><label>2 <input type="checkbox" data-save="home-core-s2"></label><label>3 <input type="checkbox" data-save="home-core-s3"></label></div></summary>
       <div class="content">
         <div class="meta">2 to 3 rounds</div>
-        <div class="howto">Pick one. Quiet core work.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="home-core-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="home-core-reps" placeholder="13/13/13" /></div>
@@ -336,7 +298,6 @@
       <summary><div class="left"><span class="badge home">H</span><div class="name">Plank</div></div><div class="sets"><label>1 <input type="checkbox" data-save="home-plank-s1"></label><label>2 <input type="checkbox" data-save="home-plank-s2"></label><label>3 <input type="checkbox" data-save="home-plank-s3"></label></div></summary>
       <div class="content">
         <div class="meta">3 x 20 to 30 sec</div>
-        <div class="howto">Straight line, squeeze abs and glutes.</div>
         <div class="grid2">
           <div class="field"><label>Weight</label><input data-save="home-plank-weight" placeholder="lbs or bodyweight" /></div>
           <div class="field"><label>Reps by set</label><input data-save="home-plank-reps" placeholder="13/13/13" /></div>
@@ -353,9 +314,23 @@ function saveField(el){ const key = STORAGE_PREFIX + el.dataset.save; if (el.typ
 function initFields(){
   document.querySelectorAll('[data-save]').forEach(el => {
     const key = STORAGE_PREFIX + el.dataset.save;
-    if (el.type === 'checkbox'){ el.checked = localStorage.getItem(key) === 'true'; el.addEventListener('change', () => { saveField(el); updateProgress(); }); }
+    if (el.type === 'checkbox'){ el.checked = localStorage.getItem(key) === 'true'; el.addEventListener('change', () => { saveField(el); autoFillReps(el); updateProgress(); }); }
     else { const saved = localStorage.getItem(key); if (saved !== null) el.value = saved; el.addEventListener('input', () => saveField(el)); el.addEventListener('change', () => saveField(el)); }
   });
+}
+function autoFillReps(box){
+  const m = box.dataset.save.match(/^(day[ABC]-.+)-s([123])$/);
+  if (!m) return;
+  const repsEl = document.querySelector(`[data-save="${m[1]}-reps"]`);
+  if (!repsEl) return;
+  const parts = repsEl.value.split('/').map(p => p.trim());
+  const i = Number(m[2]) - 1;
+  while (parts.length <= i) parts.push('');
+  if (box.checked){ if (parts[i] === '') parts[i] = '13'; }
+  else if (parts[i] === '13') parts[i] = '';
+  while (parts.length && parts[parts.length - 1] === '') parts.pop();
+  repsEl.value = parts.join('/');
+  saveField(repsEl);
 }
 function updateProgress(){
   document.querySelectorAll('details.section[data-day]').forEach(section => {
@@ -367,7 +342,11 @@ function updateProgress(){
     badge.classList.toggle('done', boxes.length > 0 && done === boxes.length);
   });
 }
-function clearChecks(scope){ scope.querySelectorAll('input[type="checkbox"][data-save]').forEach(el => { el.checked = false; saveField(el); }); updateProgress(); }
+function clearChecks(scope){
+  scope.querySelectorAll('input[type="checkbox"][data-save]').forEach(el => { el.checked = false; saveField(el); });
+  scope.querySelectorAll('input[data-save$="-reps"]').forEach(el => { if (/^day[ABC]-/.test(el.dataset.save)){ el.value = ''; saveField(el); } });
+  updateProgress();
+}
 document.getElementById('clearAllBtn').addEventListener('click', () => clearChecks(document));
 document.querySelectorAll('[data-clear-day]').forEach(btn => btn.addEventListener('click', () => clearChecks(btn.closest('details.section'))));
 initFields(); updateProgress();
