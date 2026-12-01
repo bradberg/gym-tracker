@@ -49,7 +49,7 @@
     .field label{color:#94a3b8;font-size:.82rem}
     input, textarea{width:100%;border:1px solid #475569;background:#111827;color:#e5e7eb;border-radius:10px;padding:10px 11px;font-size:1rem}
     textarea{min-height:60px; resize:vertical}
-    #exportOut{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+    #exportOut{min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
     @media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr} details.exercise > summary{align-items:flex-start} .sets{flex-wrap:wrap;justify-content:flex-end}}
   </style>
 </head>
@@ -351,27 +351,36 @@ function clearChecks(scope){
   scope.querySelectorAll('input[data-save$="-reps"]').forEach(el => { if (/^day[ABC]-/.test(el.dataset.save)){ el.value = ''; saveField(el); } });
   updateProgress();
 }
+// Compact export, decoded against this file's exercise order.
+// D:<day>. C:<machine>|<minutes>|<level> is cardio. W<n>:<weight> is the nth lift of that day.
+// Reps are listed only when they are not 13 on every set, (done/total) only when sets were skipped.
+// "-" means not done. Notes follow "#".
 function buildExport(){
-  const lines = ['Gym export ' + new Date().toLocaleDateString('en-CA')];
+  const val = (ex, suffix) => { const el = ex.querySelector(`[data-save$="-${suffix}"]`); return el ? el.value.trim().replace(/\s*\n+\s*/g, '; ') : ''; };
+  const lines = ['G:' + new Date().toLocaleDateString('en-CA')];
   document.querySelectorAll('details.section[data-day]').forEach(section => {
-    const dayBoxes = Array.from(section.querySelectorAll('input[type="checkbox"][data-save]'));
-    const dayDone = dayBoxes.filter(b => b.checked).length;
-    if (!dayDone) return;
-    lines.push('', `${section.querySelector('summary').firstChild.textContent.trim()} (${dayDone}/${dayBoxes.length})`);
+    if (!section.querySelector('input[type="checkbox"][data-save]:checked')) return;
+    lines.push('D:' + (section.dataset.day === 'home' ? 'H' : section.dataset.day.slice(3)));
+    let lift = 0;
     section.querySelectorAll('details.exercise').forEach(ex => {
       const boxes = Array.from(ex.querySelectorAll('input[type="checkbox"][data-save]'));
       const done = boxes.filter(b => b.checked).length;
-      const parts = [ex.querySelector('.name').textContent.trim()];
-      parts.push(boxes.length === 1 ? (done ? 'done' : 'not done') : `sets ${done}/${boxes.length}`);
-      ex.querySelectorAll('.field').forEach(field => {
-        const input = field.querySelector('[data-save]');
-        const value = input ? input.value.trim().replace(/\s*\n+\s*/g, '; ') : '';
-        if (value) parts.push(`${field.querySelector('label').textContent.trim()}: ${value}`);
-      });
-      lines.push(parts.join(' | '));
+      const isCardio = !!ex.querySelector('[data-save$="-cardio-done"]');
+      let line = isCardio ? 'C:' : `W${++lift}:`;
+      if (!done) line += '-';
+      else if (isCardio) line += [val(ex, 'machine'), val(ex, 'minutes'), val(ex, 'resistance')].join('|');
+      else {
+        const reps = val(ex, 'reps');
+        const plain = done === boxes.length && (reps === '' || reps.split('/').every(r => r.trim() === '13'));
+        const parts = [val(ex, 'weight')];
+        if (!plain){ if (reps) parts.push(reps); if (done < boxes.length) parts.push(`(${done}/${boxes.length})`); }
+        line += parts.filter(Boolean).join(' ') || 'ok';
+      }
+      const notes = val(ex, 'notes');
+      lines.push(line + (notes ? ' #' + notes : ''));
     });
   });
-  if (lines.length === 1) lines.push('', 'Nothing checked.');
+  if (lines.length === 1) lines.push('Nothing checked.');
   return lines.join('\n');
 }
 document.getElementById('exportBtn').addEventListener('click', async (e) => {
