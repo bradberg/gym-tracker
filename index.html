@@ -49,6 +49,7 @@
     .field label{color:#94a3b8;font-size:.82rem}
     input, textarea{width:100%;border:1px solid #475569;background:#111827;color:#e5e7eb;border-radius:10px;padding:10px 11px;font-size:1rem}
     textarea{min-height:60px; resize:vertical}
+    #exportOut{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
     @media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr} details.exercise > summary{align-items:flex-start} .sets{flex-wrap:wrap;justify-content:flex-end}}
   </style>
 </head>
@@ -307,6 +308,9 @@
     </details>
     </div></details>
 
+  <div class="top-bar" style="justify-content:flex-start;margin:18px 0 8px"><button id="exportBtn">Export</button></div>
+  <textarea id="exportOut" readonly hidden></textarea>
+
 </div>
 <script>
 const STORAGE_PREFIX = 'gym:';
@@ -347,6 +351,36 @@ function clearChecks(scope){
   scope.querySelectorAll('input[data-save$="-reps"]').forEach(el => { if (/^day[ABC]-/.test(el.dataset.save)){ el.value = ''; saveField(el); } });
   updateProgress();
 }
+function buildExport(){
+  const lines = ['Gym export ' + new Date().toLocaleDateString('en-CA')];
+  document.querySelectorAll('details.section[data-day]').forEach(section => {
+    const dayBoxes = Array.from(section.querySelectorAll('input[type="checkbox"][data-save]'));
+    const dayDone = dayBoxes.filter(b => b.checked).length;
+    if (!dayDone) return;
+    lines.push('', `${section.querySelector('summary').firstChild.textContent.trim()} (${dayDone}/${dayBoxes.length})`);
+    section.querySelectorAll('details.exercise').forEach(ex => {
+      const boxes = Array.from(ex.querySelectorAll('input[type="checkbox"][data-save]'));
+      const done = boxes.filter(b => b.checked).length;
+      const parts = [ex.querySelector('.name').textContent.trim()];
+      parts.push(boxes.length === 1 ? (done ? 'done' : 'not done') : `sets ${done}/${boxes.length}`);
+      ex.querySelectorAll('.field').forEach(field => {
+        const input = field.querySelector('[data-save]');
+        const value = input ? input.value.trim().replace(/\s*\n+\s*/g, '; ') : '';
+        if (value) parts.push(`${field.querySelector('label').textContent.trim()}: ${value}`);
+      });
+      lines.push(parts.join(' | '));
+    });
+  });
+  if (lines.length === 1) lines.push('', 'Nothing checked.');
+  return lines.join('\n');
+}
+document.getElementById('exportBtn').addEventListener('click', async (e) => {
+  const out = document.getElementById('exportOut');
+  out.value = buildExport();
+  out.hidden = false;
+  out.focus(); out.select();
+  try { await navigator.clipboard.writeText(out.value); e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Export'; }, 1500); } catch (err) {}
+});
 document.getElementById('clearAllBtn').addEventListener('click', () => clearChecks(document));
 document.querySelectorAll('[data-clear-day]').forEach(btn => btn.addEventListener('click', () => clearChecks(btn.closest('details.section'))));
 initFields(); updateProgress();
