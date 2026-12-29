@@ -35,6 +35,7 @@
     details.exercise > summary::-webkit-details-marker{display:none}
     .left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
     .name{font-weight:700;line-height:1.2}
+    .last{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:2px}
     .sets{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
     .sets label{display:flex;align-items:center;gap:3px;color:#94a3b8;font-size:.78rem}
     .sets input[type="checkbox"]{width:20px;height:20px;accent-color:var(--green)}
@@ -345,10 +346,36 @@ function updateProgress(){
     badge.classList.toggle('done', boxes.length > 0 && done === boxes.length);
   });
 }
+const lastKey = weightEl => STORAGE_PREFIX + weightEl.dataset.save.replace(/-weight$/, '-last');
+// On clear, each lift that had a set checked keeps its weight (and reps, unless all 13) as "last".
+function rememberLast(scope){
+  scope.querySelectorAll('details.exercise').forEach(ex => {
+    const w = ex.querySelector('[data-save$="-weight"]');
+    if (!w || !ex.querySelector('input[type="checkbox"][data-save]:checked')) return;
+    const repsEl = ex.querySelector('[data-save$="-reps"]');
+    const reps = repsEl ? repsEl.value.trim() : '';
+    const plain = reps === '' || reps.split('/').every(r => r.trim() === '13');
+    const text = [w.value.trim(), plain ? '' : reps].filter(Boolean).join(' · ');
+    if (text) localStorage.setItem(lastKey(w), text);
+  });
+}
+function showLast(){
+  document.querySelectorAll('details.exercise').forEach(ex => {
+    const w = ex.querySelector('[data-save$="-weight"]');
+    if (!w) return;
+    const last = localStorage.getItem(lastKey(w));
+    const name = ex.querySelector('.name');
+    let tag = name.querySelector('.last');
+    if (!last){ if (tag) tag.remove(); return; }
+    if (!tag){ tag = document.createElement('span'); tag.className = 'last'; name.appendChild(tag); }
+    tag.textContent = 'last ' + last;
+  });
+}
 function clearChecks(scope){
+  rememberLast(scope);
   scope.querySelectorAll('input[type="checkbox"][data-save]').forEach(el => { el.checked = false; saveField(el); });
   scope.querySelectorAll('input[data-save$="-reps"]').forEach(el => { if (/^day[ABC]-/.test(el.dataset.save)){ el.value = ''; saveField(el); } });
-  updateProgress();
+  updateProgress(); showLast();
 }
 // Compact export, decoded against this file's exercise order.
 // D:<day>. C:<machine>|<minutes>|<level> is cardio. W<n>:<weight> is the nth lift of that day.
@@ -391,7 +418,7 @@ document.getElementById('exportBtn').addEventListener('click', async (e) => {
 });
 document.getElementById('clearAllBtn').addEventListener('click', () => clearChecks(document));
 document.querySelectorAll('[data-clear-day]').forEach(btn => btn.addEventListener('click', () => clearChecks(btn.closest('details.section'))));
-initFields(); updateProgress();
+initFields(); updateProgress(); showLast();
 </script>
 </body>
 </html>
